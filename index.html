@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Donate to Crohn’s Research</title>
+  <meta name="description" content="A simple donation page supporting Crohn’s & Colitis research and care." />
+  <style>
+    :root{
+      --bg:#0b0f17;
+      --card:#101827;
+      --text:#eaf0ff;
+      --muted:#a9b4d0;
+      --line:rgba(255,255,255,.10);
+      --shadow: 0 18px 50px rgba(0,0,0,.45);
+      --radius:18px;
+      --accent1:#6ea8ff;
+      --accent2:#d670ff;
+      --accent3:#46ffd7;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      color:var(--text);
+      background:
+        radial-gradient(1200px 600px at 20% -10%, rgba(110,168,255,.22), transparent 60%),
+        radial-gradient(1000px 500px at 85% 10%, rgba(214,112,255,.18), transparent 60%),
+        radial-gradient(900px 500px at 50% 110%, rgba(70,255,215,.12), transparent 60%),
+        var(--bg);
+      overflow-x:hidden;
+    }
+    a{color:inherit;text-decoration:none}
+    .wrap{max-width:1050px;margin:0 auto;padding:28px 18px 80px}
+    header{
+      display:flex;align-items:center;justify-content:space-between;gap:16px;
+      position:sticky;top:0;z-index:20;
+      padding:14px 8px;
+      background: linear-gradient(to bottom, rgba(11,15,23,.92), rgba(11,15,23,.55));
+      backdrop-filter: blur(10px);
+      border-bottom:1px solid var(--line);
+    }
+    .brand{display:flex;align-items:center;gap:10px}
+    .dot{
+      width:12px;height:12px;border-radius:50%;
+      background: linear-gradient(135deg, var(--accent1), var(--accent2));
+      box-shadow: 0 0 18px rgba(110,168,255,.35);
+    }
+    nav{display:flex;gap:10px;flex-wrap:wrap}
+    .chip{
+      padding:9px 12px;border:1px solid var(--line);
+      border-radius:999px;background:rgba(255,255,255,.03);
+      font-size:14px;color:var(--muted);
+    }
+    .chip:hover{border-color:rgba(255,255,255,.22);color:var(--text)}
+    .hero{
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap:18px;
+      padding:22px 8px 10px;
+      align-items:stretch;
+    }
+    @media (max-width: 880px){ .hero{grid-template-columns:1fr} }
+    .card{
+      background:rgba(16,24,39,.72);
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      overflow:hidden;
+    }
+    .card .in{padding:22px}
+    h1{margin:0 0 10px;font-size:40px;letter-spacing:-.02em}
+    @media (max-width: 520px){ h1{font-size:34px} }
+    p{margin:0 0 14px;color:var(--muted);line-height:1.55}
+    .btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:10px;
+      padding:12px 16px;border-radius:14px;
+      border:1px solid rgba(255,255,255,.14);
+      background:rgba(255,255,255,.04);
+      color:var(--text);
+      font-weight:600;
+    }
+    .btn.primary{
+      border:none;
+      background: linear-gradient(135deg, rgba(110,168,255,1), rgba(214,112,255,1));
+      box-shadow: 0 16px 40px rgba(110,168,255,.18);
+    }
+    .btn:hover{transform: translateY(-1px)}
+    .grid{
+      display:grid;grid-template-columns: repeat(3, 1fr);
+      gap:14px;padding:0 8px;
+    }
+    @media (max-width: 880px){ .grid{grid-template-columns:1fr} }
+    .mini{padding:16px;border-top:1px solid var(--line)}
+    .kicker{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:rgba(234,240,255,.75)}
+    .stat{font-size:28px;margin-top:6px}
+    .progress{
+      height:10px;border-radius:999px;background:rgba(255,255,255,.08);
+      overflow:hidden;border:1px solid rgba(255,255,255,.10);
+      margin-top:14px
+    }
+    .bar{
+      height:100%;
+      width:0%;
+      background: linear-gradient(90deg, var(--accent1), var(--accent2), var(--accent3));
+    }
+    .note{
+      margin-top:10px;font-size:13px;color:rgba(234,240,255,.72)
+    }
+    section{padding:14px 8px 0}
+    h2{margin:18px 0 10px;font-size:20px}
+    ul{margin:8px 0 0;padding-left:18px;color:var(--muted);line-height:1.6}
+    .footer{
+      margin-top:26px;padding:18px 8px;
+      border-top:1px solid var(--line);color:rgba(234,240,255,.70);
+      font-size:13px
+    }
+    .small{font-size:12px;color:rgba(234,240,255,.60);line-height:1.5}
+    .pillrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+    .pill{
+      font-size:12px;color:rgba(234,240,255,.75);
+      padding:7px 10px;border-radius:999px;border:1px solid var(--line);
+      background:rgba(255,255,255,.03)
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="dot"></div>
+        <div>
+          <div style="font-weight:800">Donate for Crohn’s</div>
+          <div style="font-size:12px;color:rgba(234,240,255,.65)">Support research, care, and awareness</div>
+        </div>
+      </div>
+      <nav>
+        <a class="chip" href="#donate">Donate</a>
+        <a class="chip" href="#why">Why it matters</a>
+        <a class="chip" href="#trust">Transparency</a>
+      </nav>
+    </header>
+
+    <div class="hero">
+      <div class="card">
+        <div class="in">
+          <div class="kicker">Make a real impact</div>
+          <h1>Help fund Crohn’s & Colitis research and support.</h1>
+          <p>
+            This page is a simple way to direct donations to a trusted charity supporting
+            Crohn’s disease and inflammatory bowel disease (IBD) care and research.
+          </p>
+          <div class="btns" id="donate">
+            <!-- Replace these links with the charity page you want to support -->
+            <a class="btn primary" id="donateBtn" href="https://crohnsandcolitis.ca/Donate" target="_blank" rel="noopener">
+              Donate securely
+              <span aria-hidden="true">↗</span>
+            </a>
+            <a class="btn" href="#trust">How funds are handled</a>
+          </div>
+
+          <div class="pillrow">
+            <div class="pill">Secure donation link</div>
+            <div class="pill">No money collected here</div>
+            <div class="pill">Shareable landing page</div>
+          </div>
+
+          <div class="note">
+            Tip: share this link with friends/family, or post it on socials with a short story about why you’re supporting Crohn’s.
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="in">
+          <div class="kicker">Fundraiser goal</div>
+          <div class="stat"><span id="raised">$0</span> raised</div>
+          <p style="margin-top:6px">Goal: <strong id="goal">$2,000</strong></p>
+          <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div class="bar" id="bar"></div>
+          </div>
+          <div class="note" id="pct">0% of goal</div>
+
+          <div class="mini">
+            <div class="kicker">Quick sharing text</div>
+            <p class="small" id="shareText">
+              I’m raising money to support Crohn’s & Colitis research and patient programs.
+              If you can, please donate here:
+            </p>
+            <div class="btns">
+              <button class="btn" id="copyBtn" type="button">Copy message</button>
+              <a class="btn" id="shareLink" href="#" target="_blank" rel="noopener">Share</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <div class="in">
+          <h2 id="why">Why it matters</h2>
+          <p>
+            Crohn’s disease is a chronic inflammatory condition that can seriously affect daily life.
+            Funding helps support research, improved treatments, and community programs.
+          </p>
+          <ul>
+            <li>Research into causes and better therapies</li>
+            <li>Support resources for patients and families</li>
+            <li>Awareness and advocacy to improve care</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="in">
+          <h2>How to use this page</h2>
+          <ul>
+            <li>Replace the donation link with the exact charity page you want.</li>
+            <li>Update the goal and “raised” amount when you get updates.</li>
+            <li>Post the page link anywhere (Instagram bio, TikTok, Twitter, etc.).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="in">
+          <h2 id="trust">Transparency</h2>
+          <p class="small">
+            This website does <strong>not</strong> collect payments. The “Donate securely” button sends people directly to the charity’s donation page.
+            That keeps everything safe and simple.
+          </p>
+          <p class="small" style="margin-top:10px">
+            If you ever add your own payment processing, use a reputable provider and clearly disclose fees and where money goes.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <div><strong>Important:</strong> This is a landing page, not a tax-receipt system.</div>
+      <div class="small" style="margin-top:8px">
+        Edit the donation button to the exact organization you want to support. Example (Canada): Crohn’s and Colitis Canada donation page.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ---- EDIT THESE ----
+    const FUNDRAISER_NAME = "Donate for Crohn’s";
+    const GOAL_AMOUNT = 2000;         // goal in dollars
+    const RAISED_AMOUNT = 0;          // update this anytime (e.g., 350)
+
+    // Donation link (set to the exact charity page you want)
+    const DONATION_URL = "https://crohnsandcolitis.ca/Donate";
+    // --------------------
+
+    const fmt = n => n.toLocaleString(undefined, { style: "currency", currency: "CAD", maximumFractionDigits: 0 });
+
+    // Apply numbers
+    document.title = FUNDRAISER_NAME;
+    document.getElementById("goal").textContent = fmt(GOAL_AMOUNT);
+    document.getElementById("raised").textContent = fmt(RAISED_AMOUNT);
+
+    // Progress bar
+    const pct = Math.max(0, Math.min(100, Math.round((RAISED_AMOUNT / GOAL_AMOUNT) * 100)));
+    document.getElementById("bar").style.width = pct + "%";
+    document.getElementById("pct").textContent = pct + "% of goal";
+
+    // Donation button link
+    const donateBtn = document.getElementById("donateBtn");
+    donateBtn.href = DONATION_URL;
+
+    // Share message
+    const pageUrl = window.location.href;
+    const shareMsg = `I’m raising money to support Crohn’s & Colitis research and patient programs.\nIf you can, please donate here: ${DONATION_URL}\n\nAnd here’s my fundraiser page: ${pageUrl}`;
+    const shareText = document.getElementById("shareText");
+    shareText.textContent = "I’m raising money to support Crohn’s & Colitis research and patient programs. If you can, please donate here:";
+
+    // Copy
+    document.getElementById("copyBtn").addEventListener("click", async () => {
+      try{
+        await navigator.clipboard.writeText(shareMsg);
+        const btn = document.getElementById("copyBtn");
+        btn.textContent = "Copied!";
+        setTimeout(()=> btn.textContent = "Copy message", 1200);
+      }catch(e){
+        alert("Copy failed — you can manually copy the text from the page.");
+      }
+    });
+
+    // Share link (opens native share on mobile when possible)
+    const shareLink = document.getElementById("shareLink");
+    shareLink.href = "mailto:?subject=" + encodeURIComponent(FUNDRAISER_NAME) +
+      "&body=" + encodeURIComponent(shareMsg);
+    shareLink.addEventListener("click", async (e) => {
+      if (navigator.share) {
+        e.preventDefault();
+        try{
+          await navigator.share({ title: FUNDRAISER_NAME, text: shareMsg, url: DONATION_URL });
+        }catch(_) {}
+      }
+    });
+  </script>
+</body>
+</html>
